@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Builder Pro</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --muted: #94a3b8;
+      --text: #f8fafc;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --danger: #ef4444;
+      --danger-dark: #b91c1c;
+      --border: #334155;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .hero {
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 0 0 6px;
+      color: #cbd5e1;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input, select, textarea {
+      background: #0b1220;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+      color: white;
+    }
+
+    .secondary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .secondary:hover {
+      background: var(--blue-dark);
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .ghost:hover {
+      background: #182234;
+    }
+
+    .danger {
+      background: #7f1d1d;
+      color: white;
+    }
+
+    .danger:hover {
+      background: var(--danger-dark);
+    }
+
+    .warning-btn {
+      background: #78350f;
+      color: #fde68a;
+    }
+
+    .warning-btn:hover {
+      background: var(--amber-dark);
+      color: white;
+    }
+
+    .item-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .item-header strong {
+      font-size: 14px;
+    }
+
+    .inline-btn {
+      width: auto;
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .results-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 14px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row strong {
+      font-size: 15px;
+    }
+
+    .history-item {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tiny {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .error, .success, .warning-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .error {
+      background: rgba(127, 29, 29, 0.25);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .success {
+      background: rgba(20, 83, 45, 0.28);
+      color: #bbf7d0;
+      border: 1px solid rgba(74, 222, 128, 0.25);
+    }
+
+    .warning-box {
+      background: rgba(120, 53, 15, 0.28);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.18);
+      color: #bfdbfe;
+      margin-top: 8px;
+    }
+
+    .mode-box {
+      border: 1px dashed #475569;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      background: rgba(2, 6, 23, 0.4);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .logo-preview {
+      max-width: 120px;
+      max-height: 80px;
+      margin-top: 8px;
+      border-radius: 10px;
+      display: none;
+      border: 1px solid var(--border);
+      background: white;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <h1>Builder Pro 💰</h1>
+      <p>Create faster construction quotes from wall measurements, BOQ totals, or pasted BOQ text, then export a professional PDF for your client.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Business Profile</h2>
+      <div class="grid">
+        <div class="full">
+          <label for="companyName">Company Name</label>
+          <input id="companyName" placeholder="e.g. Louw Construction" />
+        </div>
+        <div>
+          <label for="companyPhone">Phone Number</label>
+          <input id="companyPhone" placeholder="e.g. 067 761 2537" />
+        </div>
+        <div>
+          <label for="companyEmail">Email</label>
+          <input id="companyEmail" placeholder="e.g. quotes@builderpro.co.za" />
+        </div>
+        <div>
+          <label for="validityPreset">Default Validity Period</label>
+          <select id="validityPreset" onchange="applyValidityPreset()">
+            <option value="0">Select period</option>
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+            <option value="30">30 days</option>
+          </select>
+        </div>
+        <div>
+          <label for="companyLogo">Logo Upload (optional)</label>
+          <input id="companyLogo" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+          <img id="logoPreview" class="logo-preview" alt="Logo preview" />
+        </div>
+        <div class="full">
+          <label for="companyNotes">Quote Notes / Terms</label>
+          <textarea id="companyNotes" placeholder="e.g. Quote valid for 7 days. Materials subject to supplier price changes. 50% deposit required before work begins."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Client & Project</h2>
+      <div class="grid">
+        <div>
+          <label for="clientName">Client Name</label>
+          <input id="clientName" placeholder="e.g. Mr Dlamini" />
+        </div>
+        <div>
+          <label for="projectName">Project Name</label>
+          <input id="projectName" placeholder="e.g. Boundary Wall" />
+        </div>
+        <div class="full">
+          <label for="projectLocation">Project Location</label>
+          <input id="projectLocation" placeholder="e.g. Soweto, Johannesburg" />
+        </div>
+        <div>
+          <label for="quoteNumber">Quote Number</label>
+          <input id="quoteNumber" placeholder="Auto-generated if left blank" />
+        </div>
+        <div>
+          <label for="validUntil">Quote Valid Until</label>
+          <input id="validUntil" type="date" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Pricing & Cost Settings</h2>
+      <p class="muted">These values control material quantities, pricing, labour, and profit. Save them as defaults if you use the same rates often.</p>
+      <div class="grid">
+        <div>
+          <label for="bricksPerM2">Bricks per m²</label>
+          <input id="bricksPerM2" type="number" step="0.01" value="50" />
+        </div>
+        <div>
+          <label for="cementBagsPerM2">Cement bags per m²</label>
+          <input id="cementBagsPerM2" type="number" step="0.01" value="0.30" />
+        </div>
+        <div>
+          <label for="sandPerM2">Sand m³ per m²</label>
+          <input id="sandPerM2" type="number" step="0.01" value="0.05" />
+        </div>
+        <div>
+          <label for="wastePercent">Waste Allowance %</label>
+          <input id="wastePercent" type="number" step="0.01" value="5" />
+        </div>
+        <div>
+          <label for="brickPrice">Price per Brick (R)</label>
+          <input id="brickPrice" type="number" step="0.01" placeholder="e.g. 3.50" />
+        </div>
+        <div>
+          <label for="cementPrice">Price per Cement Bag (R)</label>
+          <input id="cementPrice" type="number" step="0.01" placeholder="e.g. 120" />
+        </div>
+        <div>
+          <label for="sandPrice">Price per m³ Sand (R)</label>
+          <input id="sandPrice" type="number" step="0.01" placeholder="e.g. 650" />
+        </div>
+        <div>
+          <label for="labourCost">Labour Cost (R)</label>
+          <input id="labourCost" type="number" step="0.01" placeholder="e.g. 2500" />
+        </div>
+        <div>
+          <label for="otherCosts">Other Costs (R)</label>
+          <input id="otherCosts" type="number" step="0.01" placeholder="e.g. transport, equipment" />
+        </div>
+        <div>
+          <label for="profitPercent">Profit %</label>
+          <input id="profitPercent" type="number" step="0.01" placeholder="e.g. 20" />
+        </div>
+      </div>
+      <div class="grid" style="margin-top:10px;">
+        <button type="button" class="ghost" onclick="saveDefaultSettings()">Save Current Rates as Default</button>
+        <button type="button" class="ghost" onclick="loadDefaultSettings(true)">Load Default Rates</button>
+        <button type="button" class="ghost" onclick="applyPreset('boundary')">Boundary Wall Preset</button>
+        <button type="button" class="ghost" onclick="applyPreset('standard')">Standard Wall Preset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Input Method</h2>
+      <div class="grid">
+        <div class="full">
+          <label for="inputMethod">Select Input Method</label>
+          <select id="inputMethod" onchange="toggleInputMethod()">
+            <option value="wall">Wall Builder</option>
+            <option value="boq">BOQ Quick Input</option>
+            <option value="paste">Paste BOQ Text</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="wallModeBox" class="mode-box">
+        <h3 style="margin-top:0;">Wall Builder</h3>
+        <p class="muted">Add multiple walls to calculate material quantities from measurements.</p>
+        <div id="wallsContainer"></div>
+        <button type="button" class="ghost" onclick="addWall()">+ Add Another Wall</button>
+      </div>
+
+      <div id="boqModeBox" class="mode-box hidden">
+        <h3 style="margin-top:0;">BOQ Quick Input</h3>
+        <p class="muted">Use totals from a BOQ instead of rebuilding walls manually.</p>
+        <div class="grid">
+          <div>
+            <label for="boqArea">Total Area (m²)</label>
+            <input id="boqArea" type="number" step="0.01" placeholder="e.g. 252" />
+          </div>
+          <div>
+            <label for="boqBricks">Total Bricks</label>
+            <input id="boqBricks" type="number" step="1" placeholder="e.g. 13230" />
+          </div>
+          <div>
+            <label for="boqCement">Cement Bags</label>
+            <input id="boqCement" type="number" step="1" placeholder="e.g. 80" />
+          </div>
+          <div>
+            <label for="boqSand">Sand (m³)</label>
+            <input id="boqSand" type="number" step="0.01" placeholder="e.g. 13.23" />
+          </div>
+        </div>
+      </div>
+
+      <div id="pasteModeBox" class="mode-box hidden">
+        <h3 style="margin-top:0;">Paste BOQ Text</h3>
+        <p class="muted">Paste lines from a BOQ and let the app try to extract area, bricks, cement, and sand.</p>
+        <div class="grid">
+          <div class="full">
+            <label for="boqText">BOQ Text</label>
+            <textarea id="boqText" placeholder="Example:
+Bricks 13230
+Cement 80
+Sand 13.23
+Area 252"></textarea>
+          </div>
+          <div class="full">
+            <button type="button" class="secondary" onclick="extractBOQText()">Extract Data From Text</button>
+          </div>
+        </div>
+        <div id="extractStatus" class="tag hidden"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Work Sections</h2>
+      <p class="muted">Use this for full-project costs like Foundation, Finishes, Roofing, Plumbing, Electrical, or any other BOQ section.</p>
+      <div id="sectionsContainer"></div>
+      <div class="grid">
+        <button type="button" class="ghost" onclick="addSection()">+ Add Work Section</button>
+        <button type="button" class="ghost" onclick="addDefaultSections()">Add Default Sections</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Actions</h2>
+      <div class="grid">
+        <button type="button" onclick="generateQuote()">Generate Quote</button>
+        <button type="button" class="secondary" onclick="downloadPDF()">Download PDF</button>
+        <button type="button" class="ghost" onclick="saveProject()">Save Project</button>
+        <button type="button" class="danger" onclick="clearSavedProjects()">Clear Saved Projects</button>
+      </div>
+      <div id="errorBox" class="error"></div>
+      <div id="successBox" class="success"></div>
+      <div id="warningBox" class="warning-box"></div>
+      <div id="results" class="results-box" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Saved Projects</h2>
+      <div id="history"></div>
+    </div>
+  </div>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+    let lastQuote = null;
+    let wallCount = 0;
+    let sectionCount = 0;
+    let uploadedLogoDataUrl = '';
+
+    function showError(message) {
+      const errorBox = document.getElementById('errorBox');
+      const successBox = document.getElementById('successBox');
+      const warningBox = document.getElementById('warningBox');
+      successBox.style.display = 'none';
+      warningBox.style.display = 'none';
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+
+    function showSuccess(message) {
+      const errorBox = document.getElementById('errorBox');
+      const successBox = document.getElementById('successBox');
+      const warningBox = document.getElementById('warningBox');
+      errorBox.style.display = 'none';
+      warningBox.style.display = 'none';
+      successBox.textContent = message;
+      successBox.style.display = 'block';
+    }
+
+    function showWarning(message) {
+      const errorBox = document.getElementById('errorBox');
+      const successBox = document.getElementById('successBox');
+      const warningBox = document.getElementById('warningBox');
+      errorBox.style.display = 'none';
+      successBox.style.display = 'none';
+      warningBox.textContent = message;
+      warningBox.style.display = 'block';
+    }
+
+    function clearMessages() {
+      document.getElementById('errorBox').style.display = 'none';
+      document.getElementById('successBox').style.display = 'none';
+      document.getElementById('warningBox').style.display = 'none';
+    }
+
+    function generateQuoteNumber() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      return `BP-${yyyy}${mm}${dd}-${hh}${min}`;
+    }
+
+    function applyValidityPreset() {
+      const days = parseInt(document.getElementById('validityPreset').value, 10);
+      if (!days) return;
+      const today = new Date();
+      today.setDate(today.getDate() + days);
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      document.getElementById('validUntil').value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('logoPreview');
+      if (!file) {
+        uploadedLogoDataUrl = '';
+        preview.style.display = 'none';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedLogoDataUrl = e.target.result;
+        preview.src = uploadedLogoDataUrl;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleInputMethod() {
+      const method = document.getElementById('inputMethod').value;
+      document.getElementById('wallModeBox').classList.add('hidden');
+      document.getElementById('boqModeBox').classList.add('hidden');
+      document.getElementById('pasteModeBox').classList.add('hidden');
+
+      if (method === 'wall') document.getElementById('wallModeBox').classList.remove('hidden');
+      if (method === 'boq') document.getElementById('boqModeBox').classList.remove('hidden');
+      if (method === 'paste') document.getElementById('pasteModeBox').classList.remove('hidden');
+    }
+
+    function addWall(prefill = null) {
+      wallCount += 1;
+      const wallId = `wall-${wallCount}`;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'item-box';
+      wrapper.id = wallId;
+      wrapper.innerHTML = `
+        <div class="item-header">
+          <strong>Wall ${wallCount}</strong>
+          <button type="button" class="inline-btn danger" onclick="removeItem('${wallId}')">Remove</button>
+        </div>
+        <div class="grid">
+          <div>
+            <label>Wall Name</label>
+            <input class="wall-name" placeholder="e.g. Front Wall" value="${prefill?.name || ''}">
+          </div>
+          <div>
+            <label>Length (m)</label>
+            <input class="wall-length" type="number" step="0.01" value="${prefill?.length || ''}">
+          </div>
+          <div>
+            <label>Height (m)</label>
+            <input class="wall-height" type="number" step="0.01" value="${prefill?.height || ''}">
+          </div>
+          <div>
+            <label>Doors Area (m²)</label>
+            <input class="wall-doors" type="number" step="0.01" value="${prefill?.doors || 0}">
+          </div>
+          <div>
+            <label>Windows Area (m²)</label>
+            <input class="wall-windows" type="number" step="0.01" value="${prefill?.windows || 0}">
+          </div>
+        </div>
+      `;
+      document.getElementById('wallsContainer').appendChild(wrapper);
+    }
+
+    function addSection(prefill = null) {
+      sectionCount += 1;
+      const sectionId = `section-${sectionCount}`;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'item-box';
+      wrapper.id = sectionId;
+      wrapper.innerHTML = `
+        <div class="item-header">
+          <strong>Work Section ${sectionCount}</strong>
+          <button type="button" class="inline-btn danger" onclick="removeItem('${sectionId}')">Remove</button>
+        </div>
+        <div class="grid">
+          <div>
+            <label>Section Name</label>
+            <input class="section-name" placeholder="e.g. Foundation" value="${prefill?.name || ''}">
+          </div>
+          <div>
+            <label>Amount (R)</label>
+            <input class="section-amount" type="number" step="0.01" value="${prefill?.amount || ''}">
+          </div>
+        </div>
+      `;
+      document.getElementById('sectionsContainer').appendChild(wrapper);
+    }
+
+    function addDefaultSections() {
+      const container = document.getElementById('sectionsContainer');
+      if (container.children.length > 0) {
+        showWarning('Default sections were not added because work sections already exist.');
+        return;
+      }
+      ['Foundation', 'Walling', 'Finishes', 'Roofing', 'Plumbing', 'Electrical', 'Other'].forEach(name => addSection({ name, amount: '' }));
+      showSuccess('Default work sections added.');
+    }
+
+    function removeItem(id) {
+      const node = document.getElementById(id);
+      if (node) node.remove();
+    }
+
+    function getNumber(id, label, allowBlank = false) {
+      const raw = document.getElementById(id).value;
+      if (allowBlank && raw.trim() === '') return 0;
+      const value = parseFloat(raw);
+      if (Number.isNaN(value)) throw new Error(`Please enter a valid ${label}.`);
+      if (value < 0) throw new Error(`${label} cannot be negative.`);
+      return value;
+    }
+
+    function collectWalls() {
+      const wallNodes = document.querySelectorAll('#wallsContainer .item-box');
+      if (!wallNodes.length) throw new Error('Please add at least one wall.');
+
+      const walls = [];
+      wallNodes.forEach((node, index) => {
+        const name = node.querySelector('.wall-name').value.trim() || `Wall ${index + 1}`;
+        const length = parseFloat(node.querySelector('.wall-length').value);
+        const height = parseFloat(node.querySelector('.wall-height').value);
+        const doors = parseFloat(node.querySelector('.wall-doors').value) || 0;
+        const windows = parseFloat(node.querySelector('.wall-windows').value) || 0;
+
+        if (Number.isNaN(length) || length <= 0) throw new Error(`${name}: enter a valid wall length.`);
+        if (Number.isNaN(height) || height <= 0) throw new Error(`${name}: enter a valid wall height.`);
+        if (doors < 0 || windows < 0) throw new Error(`${name}: openings cannot be negative.`);
+
+        const grossArea = length * height;
+        const openingsArea = doors + windows;
+        const netArea = grossArea - openingsArea;
+
+        if (netArea <= 0) throw new Error(`${name}: openings area cannot be greater than or equal to the wall area.`);
+
+        walls.push({ name, length, height, doors, windows, grossArea, openingsArea, netArea });
+      });
+
+      return walls;
+    }
+
+    function collectSections() {
+      const sectionNodes = document.querySelectorAll('#sectionsContainer .item-box');
+      const sections = [];
+
+      sectionNodes.forEach((node) => {
+        const name = node.querySelector('.section-name').value.trim();
+        const amountRaw = node.querySelector('.section-amount').value.trim();
+
+        if (!name && !amountRaw) return;
+
+        const amount = parseFloat(amountRaw);
+        if (!name) throw new Error('Each work section must have a name.');
+        if (Number.isNaN(amount) || amount < 0) throw new Error(`${name}: enter a valid amount.`);
+
+        sections.push({ name, amount });
+      });
+
+      return sections;
+    }
+
+    function parseFlexibleNumber(text) {
+      const cleaned = text.replace(/,/g, '');
+      const match = cleaned.match(/-?\d+(\.\d+)?/);
+      return match ? parseFloat(match[0]) : null;
+    }
+
+    function extractBOQText() {
+      try {
+        const text = document.getElementById('boqText').value.trim();
+        if (!text) throw new Error('Please paste BOQ text first.');
+
+        const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
+
+        let area = null;
+        let bricks = null;
+        let cement = null;
+        let sand = null;
+
+        lines.forEach(line => {
+          const lower = line.toLowerCase();
+
+          if ((lower.includes('area') || lower.includes('m²') || lower.includes('m2')) && area === null) {
+            const num = parseFlexibleNumber(line);
+            if (num !== null) area = num;
+          }
+
+          if ((lower.includes('brick')) && bricks === null) {
+            const num = parseFlexibleNumber(line);
+            if (num !== null) bricks = num;
+          }
+
+          if ((lower.includes('cement')) && cement === null) {
+            const num = parseFlexibleNumber(line);
+            if (num !== null) cement = num;
+          }
+
+          if ((lower.includes('sand')) && sand === null) {
+            const num = parseFlexibleNumber(line);
+            if (num !== null) sand = num;
+          }
+        });
+
+        if (area !== null) document.getElementById('boqArea').value = area;
+        if (bricks !== null) document.getElementById('boqBricks').value = Math.round(bricks);
+        if (cement !== null) document.getElementById('boqCement').value = Math.round(cement);
+        if (sand !== null) document.getElementById('boqSand').value = sand;
+
+        document.getElementById('inputMethod').value = 'boq';
+        toggleInputMethod();
+
+        const found = [];
+        if (area !== null) found.push(`area ${area}`);
+        if (bricks !== null) found.push(`bricks ${Math.round(bricks)}`);
+        if (cement !== null) found.push(`cement ${Math.round(cement)}`);
+        if (sand !== null) found.push(`sand ${sand}`);
+
+        if (!found.length) throw new Error('No BOQ values could be extracted from that text.');
+
+        const status = document.getElementById('extractStatus');
+        status.textContent = `Extracted: ${found.join(', ')}`;
+        status.classList.remove('hidden');
+
+        showSuccess('BOQ text extracted into BOQ Quick Input.');
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    function saveDefaultSettings() {
+      try {
+        const defaults = {
+          companyName: document.getElementById('companyName').value.trim(),
+          companyPhone: document.getElementById('companyPhone').value.trim(),
+          companyEmail: document.getElementById('companyEmail').value.trim(),
+          companyNotes: document.getElementById('companyNotes').value.trim(),
+          validityPreset: document.getElementById('validityPreset').value,
+          bricksPerM2: getNumber('bricksPerM2', 'bricks per m²'),
+          cementBagsPerM2: getNumber('cementBagsPerM2', 'cement bags per m²'),
+          sandPerM2: getNumber('sandPerM2', 'sand m³ per m²'),
+          wastePercent: getNumber('wastePercent', 'waste allowance %'),
+          brickPrice: getNumber('brickPrice', 'brick price', true),
+          cementPrice: getNumber('cementPrice', 'cement price', true),
+          sandPrice: getNumber('sandPrice', 'sand price', true),
+          labourCost: getNumber('labourCost', 'labour cost', true),
+          otherCosts: getNumber('otherCosts', 'other costs', true),
+          profitPercent: getNumber('profitPercent', 'profit %', true),
+          logoDataUrl: uploadedLogoDataUrl
+        };
+
+        localStorage.setItem('builderProDefaults', JSON.stringify(defaults));
+        showSuccess('Default rates saved.');
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    function loadDefaultSettings(showMessage = false) {
+      const defaults = JSON.parse(localStorage.getItem('builderProDefaults') || 'null');
+      if (!defaults) {
+        if (showMessage) showError('No default rates saved yet.');
+        return;
+      }
+
+      document.getElementById('companyName').value = defaults.companyName || '';
+      document.getElementById('companyPhone').value = defaults.companyPhone || '';
+      document.getElementById('companyEmail').value = defaults.companyEmail || '';
+      document.getElementById('companyNotes').value = defaults.companyNotes || '';
+      document.getElementById('validityPreset').value = defaults.validityPreset || '0';
+      document.getElementById('bricksPerM2').value = defaults.bricksPerM2 ?? 50;
+      document.getElementById('cementBagsPerM2').value = defaults.cementBagsPerM2 ?? 0.30;
+      document.getElementById('sandPerM2').value = defaults.sandPerM2 ?? 0.05;
+      document.getElementById('wastePercent').value = defaults.wastePercent ?? 5;
+      document.getElementById('brickPrice').value = defaults.brickPrice ?? '';
+      document.getElementById('cementPrice').value = defaults.cementPrice ?? '';
+      document.getElementById('sandPrice').value = defaults.sandPrice ?? '';
+      document.getElementById('labourCost').value = defaults.labourCost ?? '';
+      document.getElementById('otherCosts').value = defaults.otherCosts ?? '';
+      document.getElementById('profitPercent').value = defaults.profitPercent ?? '';
+
+      uploadedLogoDataUrl = defaults.logoDataUrl || '';
+      const preview = document.getElementById('logoPreview');
+      if (uploadedLogoDataUrl) {
+        preview.src = uploadedLogoDataUrl;
+        preview.style.display = 'block';
+      } else {
+        preview.style.display = 'none';
+      }
+
+      if (showMessage) showSuccess('Default rates loaded.');
+    }
+
+    function applyPreset(type) {
+      if (type === 'boundary') {
+        document.getElementById('bricksPerM2').value = 50;
+        document.getElementById('cementBagsPerM2').value = 0.30;
+        document.getElementById('sandPerM2').value = 0.05;
+        document.getElementById('wastePercent').value = 5;
+        showSuccess('Boundary wall preset applied.');
+      } else if (type === 'standard') {
+        document.getElementById('bricksPerM2').value = 55;
+        document.getElementById('cementBagsPerM2').value = 0.35;
+        document.getElementById('sandPerM2').value = 0.06;
+        document.getElementById('wastePercent').value = 7;
+        showSuccess('Standard wall preset applied.');
+      }
+    }
+
+    function validateSuspiciousValues(settings) {
+      const warnings = [];
+
+      if (settings.bricksPerM2 > 100) warnings.push('Bricks per m² looks unusually high.');
+      if (settings.cementBagsPerM2 > 2) warnings.push('Cement bags per m² looks unusually high.');
+      if (settings.sandPerM2 > 1) warnings.push('Sand per m² looks unusually high.');
+      if (settings.profitPercent < 10) warnings.push('Profit % is low.');
+      if (settings.profitPercent > 50) warnings.push('Profit % is quite high.');
+      if (settings.profitPercent === 0) warnings.push('Profit % is 0. Check if that is intentional.');
+
+      return warnings;
+    }
+
+    function getCurrentInputMethod() {
+      return document.getElementById('inputMethod').value;
+    }
+
+    function getBOQValues() {
+      const area = getNumber('boqArea', 'BOQ area');
+      const bricks = getNumber('boqBricks', 'BOQ bricks');
+      const cementBags = getNumber('boqCement', 'BOQ cement bags');
+      const sandVolume = getNumber('boqSand', 'BOQ sand volume');
+      return { area, bricks, cementBags, sandVolume };
+    }
+
+    function generateQuote() {
+      try {
+        clearMessages();
+
+        const companyName = document.getElementById('companyName').value.trim() || 'Your Company';
+        const companyPhone = document.getElementById('companyPhone').value.trim();
+        const companyEmail = document.getElementById('companyEmail').value.trim();
+        const companyNotes = document.getElementById('companyNotes').value.trim();
+        const clientName = document.getElementById('clientName').value.trim();
+        const projectName = document.getElementById('projectName').value.trim() || 'Construction Project';
+        const projectLocation = document.getElementById('projectLocation').value.trim();
+        const quoteNumber = document.getElementById('quoteNumber').value.trim() || generateQuoteNumber();
+        const validUntil = document.getElementById('validUntil').value;
+
+        if (!clientName) throw new Error('Please enter the client name.');
+
+        const settings = {
+          bricksPerM2: getNumber('bricksPerM2', 'bricks per m²'),
+          cementBagsPerM2: getNumber('cementBagsPerM2', 'cement bags per m²'),
+          sandPerM2: getNumber('sandPerM2', 'sand m³ per m²'),
+          wastePercent: getNumber('wastePercent', 'waste allowance %'),
+          brickPrice: getNumber('brickPrice', 'brick price'),
+          cementPrice: getNumber('cementPrice', 'cement price'),
+          sandPrice: getNumber('sandPrice', 'sand price'),
+          labourCost: getNumber('labourCost', 'labour cost', true),
+          otherCosts: getNumber('otherCosts', 'other costs', true),
+          profitPercent: getNumber('profitPercent', 'profit %', true)
+        };
+
+        const warnings = validateSuspiciousValues(settings);
+        if (warnings.length) showWarning(warnings.join(' '));
+
+        const method = getCurrentInputMethod();
+        let walls = [];
+        let boqData = null;
+        let totalNetArea = 0;
+        let bricks = 0;
+        let cementBags = 0;
+        let sandVolume = 0;
+
+        if (method === 'wall') {
+          walls = collectWalls();
+          totalNetArea = walls.reduce((sum, wall) => sum + wall.netArea, 0);
+          const wasteMultiplier = 1 + (settings.wastePercent / 100);
+          bricks = Math.ceil(totalNetArea * settings.bricksPerM2 * wasteMultiplier);
+          cementBags = Math.ceil(totalNetArea * settings.cementBagsPerM2 * wasteMultiplier);
+          sandVolume = totalNetArea * settings.sandPerM2 * wasteMultiplier;
+        } else {
+          boqData = getBOQValues();
+          totalNetArea = boqData.area;
+          bricks = Math.ceil(boqData.bricks);
+          cementBags = Math.ceil(boqData.cementBags);
+          sandVolume = boqData.sandVolume;
+        }
+
+        const sections = collectSections();
+        const sectionsTotal = sections.reduce((sum, item) => sum + item.amount, 0);
+
+        const brickCost = bricks * settings.brickPrice;
+        const cementCost = cementBags * settings.cementPrice;
+        const sandCost = sandVolume * settings.sandPrice;
+        const materialCost = brickCost + cementCost + sandCost;
+        const subtotalBeforeProfit = materialCost + settings.labourCost + settings.otherCosts + sectionsTotal;
+        const profitAmount = subtotalBeforeProfit * (settings.profitPercent / 100);
+        const totalQuote = subtotalBeforeProfit + profitAmount;
+        const costPerM2 = totalNetArea > 0 ? totalQuote / totalNetArea : 0;
+
+        lastQuote = {
+          createdAt: new Date().toLocaleString(),
+          companyName,
+          companyPhone,
+          companyEmail,
+          companyNotes,
+          clientName,
+          projectName,
+          projectLocation,
+          quoteNumber,
+          validUntil,
+          logoDataUrl: uploadedLogoDataUrl,
+          method,
+          settings,
+          walls,
+          boqData,
+          sections,
+          totals: {
+            totalNetArea,
+            bricks,
+            cementBags,
+            sandVolume,
+            brickCost,
+            cementCost,
+            sandCost,
+            materialCost,
+            sectionsTotal,
+            subtotalBeforeProfit,
+            profitAmount,
+            totalQuote,
+            costPerM2
+          }
+        };
+
+        document.getElementById('quoteNumber').value = quoteNumber;
+        renderResults(lastQuote);
+        showSuccess('Quote generated successfully. You can now save it or download the PDF.');
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    function renderResults(quote) {
+      const results = document.getElementById('results');
+
+      const methodLabel = quote.method === 'wall'
+        ? 'Wall Builder'
+        : (quote.method === 'boq' ? 'BOQ Quick Input' : 'Paste BOQ Text');
+
+      const breakdownHtml = quote.method === 'wall'
+        ? quote.walls.map(wall => `
+            <div class="summary-row"><span>${wall.name}</span><span>${wall.netArea.toFixed(2)} m²</span></div>
+          `).join('')
+        : `
+          <div class="summary-row"><span>BOQ Area</span><span>${quote.boqData.area.toFixed(2)} m²</span></div>
+          <div class="summary-row"><span>BOQ Bricks</span><span>${Math.round(quote.boqData.bricks)}</span></div>
+          <div class="summary-row"><span>BOQ Cement Bags</span><span>${Math.round(quote.boqData.cementBags)}</span></div>
+          <div class="summary-row"><span>BOQ Sand</span><span>${quote.boqData.sandVolume.toFixed(2)} m³</span></div>
+        `;
+
+      const sectionsHtml = quote.sections.length
+        ? quote.sections.map(section => `
+            <div class="summary-row"><span>${section.name}</span><span>R${section.amount.toFixed(2)}</span></div>
+          `).join('')
+        : `<div class="tiny" style="margin-top:8px;">No additional work sections added.</div>`;
+
+      results.innerHTML = `
+        <div class="summary-row"><strong>Quote No.</strong><strong>${quote.quoteNumber}</strong></div>
+        <div class="summary-row"><strong>Client</strong><strong>${quote.clientName}</strong></div>
+        <div class="summary-row"><span>Project</span><span>${quote.projectName}</span></div>
+        <div class="summary-row"><span>Location</span><span>${quote.projectLocation || 'Not specified'}</span></div>
+        <div class="summary-row"><span>Method</span><span>${methodLabel}</span></div>
+        <div class="summary-row"><span>Total Net Area</span><span>${quote.totals.totalNetArea.toFixed(2)} m²</span></div>
+        <div class="summary-row"><span>Bricks</span><span>${quote.totals.bricks}</span></div>
+        <div class="summary-row"><span>Cement Bags</span><span>${quote.totals.cementBags}</span></div>
+        <div class="summary-row"><span>Sand</span><span>${quote.totals.sandVolume.toFixed(2)} m³</span></div>
+        <div class="summary-row"><span>Material Cost</span><span>R${quote.totals.materialCost.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Work Sections Total</span><span>R${quote.totals.sectionsTotal.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Labour</span><span>R${quote.settings.labourCost.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Other Costs</span><span>R${quote.settings.otherCosts.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Subtotal Before Profit</span><span>R${quote.totals.subtotalBeforeProfit.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Profit</span><span>R${quote.totals.profitAmount.toFixed(2)}</span></div>
+        <div class="summary-row"><span>Cost per m²</span><span>R${quote.totals.costPerM2.toFixed(2)}</span></div>
+        <div class="summary-row"><strong>Total Quote</strong><strong>R${quote.totals.totalQuote.toFixed(2)}</strong></div>
+
+        <div style="margin-top:12px;"><strong>${quote.method === 'wall' ? 'Wall Breakdown' : 'BOQ Summary'}</strong></div>
+        ${breakdownHtml}
+
+        <div style="margin-top:12px;"><strong>Work Sections</strong></div>
+        ${sectionsHtml}
+      `;
+      results.style.display = 'block';
+    }
+
+    function saveProject() {
+      try {
+        if (!lastQuote) throw new Error('Generate a quote before saving the project.');
+        const saved = JSON.parse(localStorage.getItem('builderProProjects') || '[]');
+        saved.unshift(lastQuote);
+        localStorage.setItem('builderProProjects', JSON.stringify(saved));
+        loadProjects();
+        showSuccess('Project saved successfully.');
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    function clearSavedProjects() {
+      localStorage.removeItem('builderProProjects');
+      loadProjects();
+      showSuccess('Saved projects cleared.');
+    }
+
+    function loadProjects() {
+      const history = document.getElementById('history');
+      const saved = JSON.parse(localStorage.getItem('builderProProjects') || '[]');
+
+      if (!saved.length) {
+        history.innerHTML = '<div class="tiny">No saved projects yet.</div>';
+        return;
+      }
+
+      history.innerHTML = saved.map((project, index) => `
+        <div class="history-item">
+          <div><strong>${project.projectName}</strong></div>
+          <div class="tiny">Client: ${project.clientName}</div>
+          <div class="tiny">Quote No: ${project.quoteNumber || 'N/A'}</div>
+          <div class="tiny">Saved: ${project.createdAt}</div>
+          <div class="tiny">Method: ${project.method === 'wall' ? 'Wall Builder' : 'BOQ Mode'}</div>
+          <div class="tiny">Total Quote: R${project.totals.totalQuote.toFixed(2)}</div>
+          <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <button class="ghost" onclick="loadProject(${index})">Load</button>
+            <button class="secondary" onclick="duplicateProject(${index})">Duplicate</button>
+            <button class="danger" onclick="deleteProject(${index})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadProject(index) {
+      const saved = JSON.parse(localStorage.getItem('builderProProjects') || '[]');
+      const project = saved[index];
+      if (!project) return;
+
+      document.getElementById('companyName').value = project.companyName || '';
+      document.getElementById('companyPhone').value = project.companyPhone || '';
+      document.getElementById('companyEmail').value = project.companyEmail || '';
+      document.getElementById('companyNotes').value = project.companyNotes || '';
+      document.getElementById('clientName').value = project.clientName || '';
+      document.getElementById('projectName').value = project.projectName || '';
+      document.getElementById('projectLocation').value = project.projectLocation || '';
+      document.getElementById('quoteNumber').value = project.quoteNumber || '';
+      document.getElementById('validUntil').value = project.validUntil || '';
+
+      document.getElementById('bricksPerM2').value = project.settings.bricksPerM2;
+      document.getElementById('cementBagsPerM2').value = project.settings.cementBagsPerM2;
+      document.getElementById('sandPerM2').value = project.settings.sandPerM2;
+      document.getElementById('wastePercent').value = project.settings.wastePercent;
+      document.getElementById('brickPrice').value = project.settings.brickPrice;
+      document.getElementById('cementPrice').value = project.settings.cementPrice;
+      document.getElementById('sandPrice').value = project.settings.sandPrice;
+      document.getElementById('labourCost').value = project.settings.labourCost;
+      document.getElementById('otherCosts').value = project.settings.otherCosts;
+      document.getElementById('profitPercent').value = project.settings.profitPercent;
+
+      uploadedLogoDataUrl = project.logoDataUrl || '';
+      const preview = document.getElementById('logoPreview');
+      if (uploadedLogoDataUrl) {
+        preview.src = uploadedLogoDataUrl;
+        preview.style.display = 'block';
+      } else {
+        preview.style.display = 'none';
+      }
+
+      document.getElementById('wallsContainer').innerHTML = '';
+      document.getElementById('sectionsContainer').innerHTML = '';
+      wallCount = 0;
+      sectionCount = 0;
+
+      if (project.walls && project.walls.length) {
+        project.walls.forEach(wall => addWall(wall));
+      } else {
+        addWall();
+      }
+
+      if (project.sections && project.sections.length) {
+        project.sections.forEach(section => addSection(section));
+      }
+
+      if (project.method === 'wall') {
+        document.getElementById('inputMethod').value = 'wall';
+        document.getElementById('boqArea').value = '';
+        document.getElementById('boqBricks').value = '';
+        document.getElementById('boqCement').value = '';
+        document.getElementById('boqSand').value = '';
+      } else {
+        document.getElementById('inputMethod').value = 'boq';
+        document.getElementById('boqArea').value = project.boqData?.area ?? '';
+        document.getElementById('boqBricks').value = project.boqData?.bricks ?? '';
+        document.getElementById('boqCement').value = project.boqData?.cementBags ?? '';
+        document.getElementById('boqSand').value = project.boqData?.sandVolume ?? '';
+      }
+
+      toggleInputMethod();
+
+      lastQuote = project;
+      renderResults(project);
+      showSuccess('Project loaded.');
+    }
+
+    function duplicateProject(index) {
+      const saved = JSON.parse(localStorage.getItem('builderProProjects') || '[]');
+      const project = saved[index];
+      if (!project) return;
+
+      const copy = JSON.parse(JSON.stringify(project));
+      copy.projectName = `${copy.projectName} Copy`;
+      copy.quoteNumber = generateQuoteNumber();
+      copy.createdAt = new Date().toLocaleString();
+
+      saved.unshift(copy);
+      localStorage.setItem('builderProProjects', JSON.stringify(saved));
+      loadProjects();
+      showSuccess('Project duplicated.');
+    }
+
+    function deleteProject(index) {
+      const saved = JSON.parse(localStorage.getItem('builderProProjects') || '[]');
+      saved.splice(index, 1);
+      localStorage.setItem('builderProProjects', JSON.stringify(saved));
+      loadProjects();
+      showSuccess('Project deleted.');
+    }
+
+    function writeWrappedText(doc, text, x, y, maxWidth, lineHeight = 5) {
+      const lines = doc.splitTextToSize(text, maxWidth);
+      doc.text(lines, x, y);
+      return y + (lines.length * lineHeight);
+    }
+
+    function ensurePageSpace(doc, y, minSpace = 20) {
+      if (y > (doc.internal.pageSize.getHeight() - minSpace)) {
+        doc.addPage();
+        return 20;
+      }
+      return y;
+    }
+
+    function drawPdfRow(doc, label, value, y) {
+      doc.text(label, 14, y);
+      doc.text(value, 190, y, { align: 'right' });
+      return y + 6;
+    }
+
+    function downloadPDF() {
+      try {
+        if (!lastQuote) throw new Error('Generate a quote before downloading a PDF.');
+
+        const doc = new jsPDF();
+        const pageWidth = doc.internal.pageSize.getWidth();
+        let y = 16;
+
+        if (lastQuote.logoDataUrl) {
+          try {
+            doc.addImage(lastQuote.logoDataUrl, 'PNG', 14, y, 32, 18);
+          } catch (e) {}
+        }
+
+        doc.setFontSize(18);
+        doc.text(lastQuote.companyName || 'Builder Pro', lastQuote.logoDataUrl ? 52 : 14, y + 8);
+
+        y += 24;
+        doc.setFontSize(10);
+        if (lastQuote.companyPhone) {
+          doc.text(`Phone: ${lastQuote.companyPhone}`, 14, y);
+          y += 5;
+        }
+        if (lastQuote.companyEmail) {
+          doc.text(`Email: ${lastQuote.companyEmail}`, 14, y);
+          y += 5;
+        }
+
+        y += 3;
+        doc.setFontSize(16);
+        doc.text('Construction Quote', 14, y);
+        y += 8;
+
+        doc.setFontSize(11);
+        y = drawPdfRow(doc, 'Quote No.', lastQuote.quoteNumber, y);
+        y = drawPdfRow(doc, 'Client', lastQuote.clientName, y);
+        y = drawPdfRow(doc, 'Project', lastQuote.projectName, y);
+        y = drawPdfRow(doc, 'Location', lastQuote.projectLocation || 'Not specified', y);
+        y = drawPdfRow(doc, 'Date Issued', lastQuote.createdAt, y);
+        y = drawPdfRow(doc, 'Valid Until', lastQuote.validUntil || 'Not specified', y);
+
+        const methodLabel = lastQuote.method === 'wall'
+          ? 'Wall Builder'
+          : (lastQuote.method === 'boq' ? 'BOQ Quick Input' : 'Paste BOQ Text');
+        y = drawPdfRow(doc, 'Method', methodLabel, y);
+
+        y += 4;
+        y = ensurePageSpace(doc, y);
+        doc.setFontSize(13);
+        doc.text(lastQuote.method === 'wall' ? 'Wall Breakdown' : 'BOQ Summary', 14, y);
+        y += 7;
+        doc.setFontSize(10);
+
+        if (lastQuote.method === 'wall') {
+          lastQuote.walls.forEach((wall) => {
+            y = ensurePageSpace(doc, y);
+            const line = `${wall.name}: ${wall.length}m x ${wall.height}m | Openings: ${wall.openingsArea.toFixed(2)} m² | Net: ${wall.netArea.toFixed(2)} m²`;
+            const wrapped = doc.splitTextToSize(line, pageWidth - 28);
+            doc.text(wrapped, 14, y);
+            y += wrapped.length * 5;
+          });
+        } else {
+          y = drawPdfRow(doc, 'Area', `${lastQuote.boqData.area.toFixed(2)} m²`, y);
+          y = drawPdfRow(doc, 'Bricks', `${Math.round(lastQuote.boqData.bricks)}`, y);
+          y = drawPdfRow(doc, 'Cement Bags', `${Math.round(lastQuote.boqData.cementBags)}`, y);
+          y = drawPdfRow(doc, 'Sand', `${lastQuote.boqData.sandVolume.toFixed(2)} m³`, y);
+        }
+
+        y += 4;
+        y = ensurePageSpace(doc, y);
+
+        doc.setFontSize(13);
+        doc.text('Work Sections', 14, y);
+        y += 7;
+        doc.setFontSize(10);
+
+        if (lastQuote.sections.length) {
+          lastQuote.sections.forEach(section => {
+            y = ensurePageSpace(doc, y);
+            y = drawPdfRow(doc, section.name, `R${section.amount.toFixed(2)}`, y);
+          });
+        } else {
+          doc.text('No additional work sections added.', 14, y);
+          y += 6;
+        }
+
+        y += 4;
+        y = ensurePageSpace(doc, y);
+
+        doc.setFontSize(13);
+        doc.text('Cost Summary', 14, y);
+        y += 7;
+        doc.setFontSize(10);
+
+        y = drawPdfRow(doc, 'Total Net Area', `${lastQuote.totals.totalNetArea.toFixed(2)} m²`, y);
+        y = drawPdfRow(doc, 'Bricks', `${lastQuote.totals.bricks}`, y);
+        y = drawPdfRow(doc, 'Cement Bags', `${lastQuote.totals.cementBags}`, y);
+        y = drawPdfRow(doc, 'Sand', `${lastQuote.totals.sandVolume.toFixed(2)} m³`, y);
+        y = drawPdfRow(doc, 'Brick Cost', `R${lastQuote.totals.brickCost.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Cement Cost', `R${lastQuote.totals.cementCost.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Sand Cost', `R${lastQuote.totals.sandCost.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Material Cost', `R${lastQuote.totals.materialCost.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Work Sections Total', `R${lastQuote.totals.sectionsTotal.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Labour', `R${lastQuote.settings.labourCost.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Other Costs', `R${lastQuote.settings.otherCosts.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Subtotal Before Profit', `R${lastQuote.totals.subtotalBeforeProfit.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Profit', `R${lastQuote.totals.profitAmount.toFixed(2)}`, y);
+        y = drawPdfRow(doc, 'Cost per m²', `R${lastQuote.totals.costPerM2.toFixed(2)}`, y);
+
+        y += 2;
+        doc.setFontSize(14);
+        doc.text('Final Quote', 14, y);
+        doc.text(`R${lastQuote.totals.totalQuote.toFixed(2)}`, 190, y, { align: 'right' });
+        y += 10;
+
+        if (lastQuote.companyNotes) {
+          y = ensurePageSpace(doc, y, 30);
+          doc.setFontSize(13);
+          doc.text('Notes / Terms', 14, y);
+          y += 6;
+          doc.setFontSize(10);
+          y = writeWrappedText(doc, lastQuote.companyNotes, 14, y, pageWidth - 28);
+        }
+
+        y += 14;
+        y = ensurePageSpace(doc, y, 20);
+        doc.line(14, y, 90, y);
+        y += 5;
+        doc.setFontSize(10);
+        doc.text('Authorized Signature', 14, y);
+
+        const safeProjectName = (lastQuote.projectName || 'quote').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        doc.save(`${safeProjectName}_quote.pdf`);
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    addWall();
+    loadProjects();
+    loadDefaultSettings(false);
+    toggleInputMethod();
+  </script>
+</body>
+</html>
